@@ -1,0 +1,58 @@
+[
+  {
+    "id": "espresso-tonic",
+    "name": "Espresso Tonic",
+    "description": "Double shot espresso, tonic citrus, dan cold foam ringan.",
+    "price": 32000,
+    "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=80",
+    "category": "coffee"
+  },
+  {
+    "id": "caramel-forest-latte",
+    "name": "Caramel Forest Latte",
+    "description": "Espresso blend house, susu creamy, dan caramel drizzle.",
+    "price": 38000,
+    "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+    "category": "coffee"
+  },
+  {
+    "id": "salted-mocha",
+    "name": "Salted Mocha",
+    "description": "Chocolate dark roast dengan sea-salt cream di atasnya.",
+    "price": 36000,
+    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
+    "category": "coffee"
+  },
+  {
+    "id": "matcha-cloud",
+    "name": "Matcha Cloud",
+    "description": "Ceremonial matcha, oat milk, dan vanilla cold foam.",
+    "price": 35000,
+    "image": "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=80",
+    "category": "non-coffee"
+  },
+  {
+    "id": "choco-hazelnut",
+    "name": "Choco Hazelnut",
+    "description": "Cokelat premium hangat dengan hazelnut syrup.",
+    "price": 33000,
+    "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=80",
+    "category": "non-coffee"
+  },
+  {
+    "id": "almond-croissant",
+    "name": "Almond Croissant",
+    "description": "Croissant buttery isi almond cream panggang.",
+    "price": 29000,
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
+    "category": "pastry"
+  },
+  {
+    "id": "butter-cinnamon-roll",
+    "name": "Butter Cinnamon Roll",
+    "description": "Roti gulung cinnamon glaze yang lembut dan wangi.",
+    "price": 27000,
+    "image": "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=900&q=80",
+    "category": "pastry"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "name": "Verde Roast Coffee Shop",
+  "short_name": "VerdeRoast",
+  "description": "Coffee shop PWA dengan menu interaktif, cart checkout, rating, dan dashboard admin.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f1e8",
+  "theme_color": "#0d5c3d",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

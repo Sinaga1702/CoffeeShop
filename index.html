@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Verde Roast coffee shop web app dengan cart, checkout, rating, dan dashboard admin."
+    />
+    <meta name="theme-color" content="#0d5c3d" />
+    <title>Verde Roast Coffee Shop</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="storefront">
+    <div class="grain-layer" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">VR</span>
+        <span>Verde Roast</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#menu">Menu</a>
+        <a href="login.html">Admin</a>
+      </nav>
+
+      <div class="top-actions">
+        <button id="installAppBtn" class="ghost-btn hidden" type="button">
+          Install App
+        </button>
+        <button id="cartToggleBtn" class="solid-btn" type="button">
+          Cart <span id="cartCountBadge" class="badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <p class="hero-kicker motion-fade">Coffee Crafted Daily</p>
+          <h1 class="motion-fade">
+            Your Daily Ritual, Brewed With Green Soul.
+          </h1>
+          <p class="motion-fade">
+            Biji kopi pilihan, susu premium, dan sentuhan rasa yang dibuat fresh
+            setiap order.
+          </p>
+          <a class="solid-btn motion-fade" href="#menu">Order Now</a>
+        </div>
+
+        <div class="hero-card motion-fade" aria-label="Highlight menu">
+          <p class="hero-card-label">Best Seller</p>
+          <h2>Caramel Forest Latte</h2>
+          <p>Espresso bold + caramel velvety foam.</p>
+          <span>Rp 38.000</span>
+        </div>
+      </section>
+
+      <section class="menu-section" id="menu">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Fresh Menu</p>
+            <h2>Starbucks-inspired vibe, local coffee heart.</h2>
+          </div>
+
+          <div
+            class="filter-group"
+            id="filterGroup"
+            role="group"
+            aria-label="Filter kategori menu"
+          >
+            <button type="button" class="filter-btn active" data-filter="all">
+              All
+            </button>
+            <button type="button" class="filter-btn" data-filter="coffee">
+              Coffee
+            </button>
+            <button type="button" class="filter-btn" data-filter="non-coffee">
+              Non-Coffee
+            </button>
+            <button type="button" class="filter-btn" data-filter="pastry">
+              Pastry
+            </button>
+          </div>
+        </div>
+
+        <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="cart-head">
+        <h3>Your Cart</h3>
+        <button
+          type="button"
+          class="icon-btn"
+          id="closeCartBtn"
+          aria-label="Tutup cart"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-footer">
+        <p>Total <span id="cartTotal">Rp 0</span></p>
+        <button id="checkoutBtn" class="solid-btn wide" type="button">
+          Checkout
+        </button>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <section
+      class="checkout-modal"
+      id="checkoutModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="checkoutTitle"
+    >
+      <div class="checkout-head">
+        <h3 id="checkoutTitle">Checkout</h3>
+        <button
+          type="button"
+          class="icon-btn"
+          id="closeCheckoutBtn"
+          aria-label="Tutup checkout"
+        >
+          &times;
+        </button>
+      </div>
+
+      <p class="checkout-note">
+        Edit quantity langsung di sini sebelum konfirmasi.
+      </p>
+
+      <div id="checkoutItems" class="checkout-items"></div>
+
+      <div class="checkout-footer">
+        <p>Grand Total <span id="checkoutTotal">Rp 0</span></p>
+        <button id="placeOrderBtn" class="solid-btn wide" type="button">
+          Place Order
+        </button>
+      </div>
+    </section>
+
+    <template id="menuCardTemplate">
+      <article class="menu-card motion-card">
+        <div class="menu-image-wrap">
+          <img class="menu-image" alt="" />
+          <span class="category-pill"></span>
+        </div>
+
+        <div class="menu-body">
+          <h3 class="menu-name"></h3>
+          <p class="menu-desc"></p>
+          <p class="menu-price"></p>
+
+          <div class="rating-group" aria-label="Rating produk">
+            <span class="rating-label">Your Rating:</span>
+            <div
+              class="rating-stars"
+              role="radiogroup"
+              aria-label="Beri penilaian produk"
+            >
+              <button type="button" class="star-btn" aria-label="1 bintang">
+                ⭐
+              </button>
+              <button type="button" class="star-btn" aria-label="2 bintang">
+                ⭐
+              </button>
+              <button type="button" class="star-btn" aria-label="3 bintang">
+                ⭐
+              </button>
+              <button type="button" class="star-btn" aria-label="4 bintang">
+                ⭐
+              </button>
+              <button type="button" class="star-btn" aria-label="5 bintang">
+                ⭐
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="solid-btn add-btn">
+            Tambah ke Cart
+          </button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

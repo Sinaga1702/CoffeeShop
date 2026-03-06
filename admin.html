@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d5c3d">
+  <title>Admin Dashboard - Verde Roast</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <div class="admin-wrap">
+    <header class="admin-top">
+      <div>
+        <p class="section-kicker">Dashboard Admin</p>
+        <h1>Kelola Menu Coffee Shop</h1>
+      </div>
+
+      <div class="admin-top-actions">
+        <a class="solid-btn" href="index.html">Kembali ke Storefront</a>
+        <button id="logoutBtn" class="ghost-btn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="admin-grid">
+      <article class="panel">
+        <h2 id="formTitle">Tambah Menu Baru</h2>
+
+        <form id="menuForm" class="form-grid">
+          <input id="menuId" name="menuId" type="hidden">
+
+          <label for="menuName">Nama Menu
+            <input id="menuName" name="menuName" type="text" required placeholder="Contoh: Vanilla Bean Latte">
+          </label>
+
+          <label for="menuDescription">Deskripsi
+            <textarea id="menuDescription" name="menuDescription" required placeholder="Jelaskan rasa atau bahan utama"></textarea>
+          </label>
+
+          <label for="menuPrice">Harga (Rp)
+            <input id="menuPrice" name="menuPrice" type="number" min="1000" step="1000" required placeholder="35000">
+          </label>
+
+          <label for="menuImage">URL Gambar
+            <input id="menuImage" name="menuImage" type="url" required placeholder="https://...">
+          </label>
+
+          <label for="menuCategory">Kategori
+            <select id="menuCategory" name="menuCategory" required>
+              <option value="coffee">Coffee</option>
+              <option value="non-coffee">Non-Coffee</option>
+              <option value="pastry">Pastry</option>
+            </select>
+          </label>
+
+          <div class="form-actions">
+            <button id="menuSubmitBtn" class="solid-btn wide" type="submit">Simpan Menu</button>
+            <button id="cancelEditBtn" class="ghost-btn wide hidden" type="button">Batal Edit</button>
+          </div>
+          <p class="notice" id="adminNotice">Menu custom tersimpan di browser ini dan langsung muncul di halaman storefront.</p>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>Ringkasan & List Menu</h2>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <span>Total Menu</span>
+            <strong id="statTotalMenu">0</strong>
+          </div>
+
+          <div class="metric">
+            <span>Custom Menu</span>
+            <strong id="statCustomMenu">0</strong>
+          </div>
+
+          <div class="metric">
+            <span>Rata-rata Harga</span>
+            <strong id="statAvgPrice">Rp 0</strong>
+          </div>
+        </div>
+
+        <div class="menu-table-wrap">
+          <table class="admin-table" aria-label="Daftar menu coffee shop">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Sumber</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
